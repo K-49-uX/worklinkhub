@@ -2,7 +2,7 @@ services:
   - type: web
     name: worklinkhub-backend
     env: node
-    rootDir: .
+    rootDir: WorkLinkHub
     buildCommand: |
       cd backend && npm install
       cd ../web && npm install && npm run build
