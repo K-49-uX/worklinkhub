@@ -1,0 +1,22 @@
+{
+  "expo": {
+    "name": "WorkLinkHub",
+    "slug": "worklinkhub-mobile",
+    "version": "1.0.0",
+    "orientation": "default",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.kevinkeygahungu.worklinkhubmobile"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#0F766E"
+      },
+      "package": "com.kevinkeygahungu.worklinkhubmobile"
+    },
+    "plugins": [
+      "expo-font"
+    ]
+  }
+}

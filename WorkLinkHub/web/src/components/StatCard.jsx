@@ -1,0 +1,1 @@
+export default function StatCard({ label, value, icon: Icon, note }) { return <div className="stat-card">{Icon && <span className="stat-icon"><Icon size={20} /></span>}<span className="stat-value">{value}</span><span className="stat-label">{label}</span>{note && <span className="stat-note">{note}</span>}</div>; }
