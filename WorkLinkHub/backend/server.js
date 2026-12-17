@@ -9,7 +9,20 @@ const connectDB = require('./config/db');
 const errorHandler = require('./middleware/error');
 
 const app = express();
-app.use(helmet());
+app.use(
+  helmet({
+    contentSecurityPolicy: {
+      directives: {
+        defaultSrc: ["'self'"],
+        connectSrc: [
+          "'self'",
+          'http://localhost:5000',
+          process.env.WEB_ORIGIN || 'http://localhost:5173',
+        ].filter(Boolean),
+      },
+    },
+  })
+);
 const origins = [process.env.WEB_ORIGIN, process.env.MOBILE_ORIGIN].filter(Boolean);
 app.use(cors({ origin(origin, cb) { if (!origin || origins.includes(origin) || process.env.NODE_ENV !== 'production') return cb(null, true); cb(new Error('Origin not allowed by CORS')); } }));
 app.use(express.json({ limit: '1mb' }));
