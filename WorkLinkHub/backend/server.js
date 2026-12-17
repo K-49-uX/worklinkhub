@@ -6,6 +6,7 @@ const morgan = require('morgan');
 const rateLimit = require('express-rate-limit');
 const path = require('path');
 const connectDB = require('./config/db');
+const User = require('./models/User');
 const errorHandler = require('./middleware/error');
 
 const app = express();
@@ -51,7 +52,37 @@ app.use(errorHandler);
 const port = process.env.PORT || 5000;
 
 if (require.main === module) {
-  connectDB().then(() => app.listen(port, () => console.log(`Server listening on port ${port}`))).catch(err => { console.error(`Database connection failed: ${err.message}`); process.exit(1); });
+  connectDB().then(async () => {
+    await ensureSuperAdmin();
+    app.listen(port, () => console.log(`Server listening on port ${port}`));
+  }).catch(err => { console.error(`Database connection failed: ${err.message}`); process.exit(1); });
+}
+
+async function ensureSuperAdmin() {
+  const email = String(process.env.SUPERADMIN_EMAIL || '').trim().toLowerCase();
+  const password = process.env.SUPERADMIN_PASSWORD;
+  if (!email || !password) {
+    console.warn('SUPERADMIN_EMAIL/SUPERADMIN_PASSWORD not set — skipping super-admin creation.');
+    return;
+  }
+  const existing = await User.findOne({ email }).select('+password');
+  if (existing) {
+    existing.name = existing.name || 'WorkLinkHub Super Admin';
+    existing.password = password;
+    existing.role = 'superadmin';
+    existing.status = 'active';
+    await existing.save();
+    console.log(`Super-admin account ensured for ${email}.`);
+  } else {
+    await User.create({
+      name: 'WorkLinkHub Super Admin',
+      email,
+      password,
+      role: 'superadmin',
+      status: 'active'
+    });
+    console.log(`Super-admin account created for ${email}.`);
+  }
 }
 
 module.exports = app;
