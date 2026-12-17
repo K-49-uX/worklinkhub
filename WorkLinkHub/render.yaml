@@ -20,6 +20,12 @@ services:
       - key: JWT_EXPIRES_IN
         value: 60d
       - key: WEB_ORIGIN
-        sync: false
+        value: https://worklinkhub.onrender.com
       - key: MOBILE_ORIGIN
         value: exp://localhost:8081
+      - key: SUPERADMIN_EMAIL
+        value: kevinkeygahungu2@gmail.com
+      - key: SUPERADMIN_PASSWORD
+        value: WorkLinkHub
+      - key: VITE_API_URL
+        value: /api
